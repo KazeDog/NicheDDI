@@ -1,0 +1,53 @@
+# Stage-0 pluggable swap-equivariant 1D-3D molecular backbones trained strictly on
+# chronological pre-cutoff windows (2017-2019) and locked on 2020 validation.
+data:
+  dataset_root: "${DYNAMICDDI_DATA_ROOT}/full_temporal_2016_2026_v1"
+  atom_cache: "${DYNAMICDDI_DATA_ROOT}/atom_graphs_2016_2026_v1"
+  topology_cache: "${DYNAMICDDI_DATA_ROOT}/transformer_topology_2016_2026_v1"
+  unimol_repr_npz: "${DYNAMICDDI_DATA_ROOT}/unimol_3d_reprs.npz"
+  train_windows: ["train_2017", "train_2018", "train_2019"]
+  valid_window: "valid"
+  n_relations: 172
+
+backbones:
+  morgan_mlp:
+    input_bits: 1024
+    hidden: 64
+    dropout: 0.10
+    lr: 0.001
+    weight_decay: 0.0001
+    batch_size: 8192
+    epochs: 30
+
+  atom_gine:
+    hidden: 64
+    atom_layers: 3
+    dropout: 0.10
+    molecular_fusion: "none"
+    lr: 0.001
+    weight_decay: 0.0001
+    batch_size: 4096
+    epochs: 30
+
+  mol_gt:
+    hidden: 64
+    atom_layers: 3
+    atom_heads: 4
+    dropout: 0.10
+    molecular_fusion: "none"
+    pair_budget: 262144
+    lr: 0.0008
+    weight_decay: 0.0001
+    batch_size: 2048
+    epochs: 30
+
+  unimol_3d:
+    in_dim: 512
+    mid: 256
+    hidden: 64
+    dropout: 0.15
+    lr: 0.0012
+    weight_decay: 0.0003
+    batch_size: 8192
+    epochs: 32
+    patience: 8

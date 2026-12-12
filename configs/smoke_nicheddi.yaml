@@ -1,0 +1,12 @@
+# Compact CPU synthetic smoke-verification configuration (zero external datasets).
+smoke:
+  seed: 42
+  n_relations: 172
+  n_synthetic_historical_drugs: 12
+  n_synthetic_unseen_drugs: 3
+  chem_dim: 64
+  niche_hidden: 192
+  virt_hidden: 128
+  counterfactual_mask_prob: 0.35
+  conformal_alphas: [0.10, 0.05]
+  barber_recency_decay: 0.85

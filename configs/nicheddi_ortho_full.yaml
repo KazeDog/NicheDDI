@@ -1,0 +1,46 @@
+# Orthogonal NicheDDI configuration:
+#   Stage 1A (1,502-D cutoff 1/d(m) pharmacological niche trunk)
+#   Stage 1B (448-D desalted parent-InChIKey-deduplicated hybrid virtual bridge)
+#   5-fold OOF 2020 validation Product-of-Experts calibration & split conformal sets
+data:
+  dataset_root: "${DYNAMICDDI_DATA_ROOT}/full_temporal_2016_2026_v1"
+  atom_cache: "${DYNAMICDDI_DATA_ROOT}/atom_graphs_2016_2026_v1"
+  train_windows: ["train_2017", "train_2018", "train_2019"]
+  valid_window: "valid"
+  prospective_windows: ["test_2021", "test_2022", "test_2023", "test_2024", "test_2025", "test_2026"]
+  n_relations: 172
+
+niche_stage1a:
+  scope: "full"
+  n_channels: 20
+  hidden: 192
+  dropout: 0.20
+  lr: 0.001
+  weight_decay: 0.0003
+  batch_size: 8192
+  epochs: 30
+  patience: 8
+
+virtual_bridge_stage1b:
+  use_virtual: true
+  use_keylock: false
+  morgan_bits: 2048
+  morgan_weight: 0.75
+  maccs_weight: 0.25
+  top_k: 8
+  min_sim: 0.28
+  sim_floor: 0.26
+  virt_hidden: 128
+  counterfactual_mask_prob: 0.35
+  lr: 0.0008
+  weight_decay: 0.0003
+  batch_size: 8192
+  epochs: 25
+  patience: 8
+
+calibration_and_conformal:
+  oof_folds: 5
+  l2_reg: 0.05
+  conformal_alphas: [0.10, 0.05]
+  barber_recency_decay: 0.85
+  seed: 42
