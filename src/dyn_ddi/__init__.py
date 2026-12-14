@@ -1,4 +1,4 @@
-"""NicheDDI: Prospective drug interaction forecasting via orthogonal chemical-niche decoupling."""
+"""NicheDDI: Zero-retraining orthogonal niche decoupling forecasts evolving drug interactions."""
 from __future__ import annotations
 
 from .atom_gnn import AtomDDI, inputs_from_smiles

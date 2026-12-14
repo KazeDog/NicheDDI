@@ -1,4 +1,4 @@
-# Prospective drug interaction forecasting via orthogonal chemical–niche decoupling
+# Zero-retraining orthogonal niche decoupling forecasts evolving drug interactions
 
 ![NicheDDI model architecture (Figure 1)](assets/figure1.png)
 
