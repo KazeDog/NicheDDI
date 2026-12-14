@@ -7,8 +7,12 @@ build/
 dist/
 runs/
 data/
-checkpoints/
 results/
 *.pt
 *.pth
 *.ckpt
+!checkpoints/
+!checkpoints/niche/
+!checkpoints/niche/*.pt
+!checkpoints/backbones/
+!checkpoints/backbones/*.pt

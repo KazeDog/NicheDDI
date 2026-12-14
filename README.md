@@ -86,8 +86,9 @@ export DYNAMICDDI_DATA_ROOT="$PWD/data"
 export NICHEDDI_CHECKPOINT="$PWD/checkpoints/niche/nicheddi_niche_ortho_full.pt"
 ```
 
-Datasets and model weights are not bundled inside the Git repository; pure
-`state_dict` weights are listed below and validation-locked 2020 PoE and split
+Raw benchmark datasets are not bundled inside the Git repository; lightweight
+pure `state_dict` checkpoints (`6.9 MiB` total) are included under
+[`checkpoints/`](checkpoints/) and validation-locked 2020 PoE and split
 conformal parameters are provided in
 [configs/calibration_2020_locked.yaml](configs/calibration_2020_locked.yaml).
 Always specify a fresh `--output` directory for each independent training or
@@ -95,9 +96,10 @@ evaluation run.
 
 ## Pretrained checkpoints
 
-Core model weights are distributed as pure PyTorch `state_dict` files
-(`OrderedDict[str, torch.Tensor]`, `weights_only=True` compatible, with
-optimizer states, training step counters and workstation metadata stripped).
+Core model weights are bundled directly under [`checkpoints/`](checkpoints/) as
+pure PyTorch `state_dict` files (`OrderedDict[str, torch.Tensor]`,
+`weights_only=True` compatible, with optimizer states, training step counters
+and workstation metadata stripped).
 
 ### 1. Orthogonal topological niche and virtual-bridge trunks (`niche/`)
 
@@ -204,11 +206,11 @@ reported in the manuscript.
 
 ```text
 assets/                     Framework architecture figure (Figure 1)
+checkpoints/                Pure weights_only=True state_dict weights for NicheDDI trunks and 1D-3D backbones
 configs/                    Stage-0 backbone, orthogonal NicheDDI and locked 2020 calibration configurations
 scripts/                    Training, zero-retraining cutoff refresh, SMILES inference and smoke entrypoints
 src/dyn_ddi/                1D-3D backbones, 1/d(m) niche, desalted virtual bridge, PoE/conformal and attribution modules
 ```
 
 The source package contains no ablation queue launchers, figure-plotting
-scripts, benchmark result tables, training logs, bundled binary checkpoints or
-manuscript files.
+scripts, benchmark result tables, training logs or manuscript files.
